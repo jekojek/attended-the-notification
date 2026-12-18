@@ -54,5 +54,13 @@ if (!text.endsWith('.') || /[.!?]\s/.test(text)) {
   console.error('gate fail: entry must be a single sentence');
   process.exit(1);
 }
+if (text.includes('  ')) {
+  console.error('gate fail: entry must not carry double spaces');
+  process.exit(1);
+}
+if (text !== text.trim()) {
+  console.error('gate fail: entry must not carry edge whitespace');
+  process.exit(1);
+}
 console.log(`entry.txt written: ${chars}/150 characters, ${words}/20 words`);
 console.log(text);
